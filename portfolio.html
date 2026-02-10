@@ -1,0 +1,709 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>תיק עבודות - ענבר - אלבומים</title>
+  <meta name="description" content="Portfolio - ענבר - אלבומים provides professional עיצוב גרפי ומדיה דיגיטלית services. Specializing in עיצוב אלבומים דיגיטליים.">
+  <meta name="keywords" content="עיצוב אלבומים דיגיטליים, עיצוב אלבום דיגיטלי מקצועי, אלבומים דיגיטליים לאירועים, אלבומים דיגיטליים">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:title" content="תיק עבודות - ענבר - אלבומים">
+  <meta property="og:description" content="Portfolio - ענבר - אלבומים provides professional עיצוב גרפי ומדיה דיגיטלית services. Specializing in עיצוב אלבומים דיגיטליים.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="תיק עבודות - ענבר - אלבומים">
+  <meta name="twitter:description" content="Portfolio - ענבר - אלבומים provides professional עיצוב גרפי ומדיה דיגיטלית services. Specializing in עיצוב אלבומים דיגיטליים.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+<!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: '10781614-9b19-49b2-af65-eb12222096d1',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: #333 !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))), .sub-menu:not(:has(li)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .sub-menu.mobile-expanded { max-height: 500px !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: 44px !important; background: transparent !important; border: none !important; cursor: pointer !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+</head>
+<body>
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+  
+  <button class="phone-header-btn" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+  
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a href="/" class="logo-link">
+        <img src="/assets/business-logo.webp" alt="ענבר - אלבומים" class="logo" />
+      </a>
+    </div>
+    
+    <ul class="nav-menu" id="navMenu"><li><a href="/portfolio">תיק עבודות</a></li><li><a href="/services">שירותים</a></li></ul>
+    
+    <div class="nav-cta-container">
+      <a href="/contact" class="nav-cta-btn">צור קשר</a>
+    </div>
+  </div>
+</nav>
+  
+  <main>
+    <section class="portfolio-intro-section" data-layout-spec="Portfolio-intro">
+  <div class="portfolio-intro-container">
+    <div class="portfolio-intro-content">
+      <h1 class="portfolio-intro-title">תיק עבודות</h1>
+      <p class="portfolio-intro-description">מבחר עבודות נבחרות בעיצוב גרפי ומדיה דיגיטלית – מאלבומים מודפסים ועד פרויקטים דיגיטליים. כל פרויקט מוצג עם עומק של מקרה מקרה, מהרעיון הראשוני ועד למימוש הסופי.</p>
+      
+      <div class="portfolio-intro-categories">
+        <a href="#albums" class="portfolio-intro-category-link">אלבומים</a>
+        <a href="#branding" class="portfolio-intro-category-link">מיתוג</a>
+        <a href="#digital-media" class="portfolio-intro-category-link">מדיה דיגיטלית</a>
+      </div>
+      
+      <div class="portfolio-intro-preview">
+        <h3 class="portfolio-intro-preview-title">מה תמצאו כאן:</h3>
+        <p class="portfolio-intro-preview-item"><strong>מקונספט למימוש:</strong> תהליך עבודה שלם מהרעיון הראשוני, דרך שלבי העיצוב, ועד למוצר הסופי.</p>
+        <p class="portfolio-intro-preview-item"><strong>לפני ואחרי:</strong> השוואות ויזואליות שמדגימות את ההשפעה והשינוי שהעיצוב מביא.</p>
+        <p class="portfolio-intro-preview-item"><strong>קבצים מוכנים לייצור:</strong> עבודות שהוכנו בקפידה לדפוס ולפלטפורמות דיגיטליות, עם תשומת לב לכל פרט טכני.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-showcase-section" data-layout-spec="Portfolio-showcase">
+  <div class="portfolio-showcase-container">
+    <div class="portfolio-showcase-header">
+      <h2>תיק העבודות שלנו</h2>
+      <p>מבחר פרויקטים שעיצבנו עבור לקוחות מרוצים</p>
+    </div>
+    
+    <div class="portfolio-showcase-grid">
+      <!-- Featured Project 1 - Spans 2 columns -->
+      <article class="portfolio-showcase-item portfolio-showcase-item--featured">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-1" data-context="Clean white studio setup showing an elegant wedding album with gold embossed cover on white textured paper, professional product photography for graphic design portfolio" width="800" height="600" src="/assets/site-portfolio-showcase-image-1.webp" alt="אלבום חתונה מעוצב">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>מערכת עיצוב אלבומי חתונה</h3>
+          <p>פיתוח שפה ויזואלית אחידה למגוון אלבומים</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 2 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-2" data-context="Minimalist brand identity mockup on white background showing business cards and letterhead with amber color accents, clean graphic design presentation" width="600" height="600" src="/assets/site-portfolio-showcase-image-2.webp" alt="עיצוב זהות מותג">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>רענון זהות מותג</h3>
+          <p>עדכון ויזואלי למותג עסקי מבוסס</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 3 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-3" data-context="Social media templates kit displayed on white surface, Instagram post mockups with cohesive amber and gray color scheme, digital media design" width="600" height="600" src="/assets/site-portfolio-showcase-image-3.webp" alt="ערכת תבניות לרשתות חברתיות">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>ערכת תבניות לרשתות חברתיות</h3>
+          <p>מערכת תבניות אחידה למדיה דיגיטלית</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 4 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-4" data-context="Baby album design with soft pastel colors on white background, clean layout showing photo book pages, professional album design" width="600" height="600" src="/assets/site-portfolio-showcase-image-4.webp" alt="אלבום תינוקות מעוצב">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>אלבום תינוקות אישי</h3>
+          <p>עיצוב אלבום רגשי ומותאם אישית</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 5 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-5" data-context="Corporate presentation template on white background, professional slide design with clean typography and amber accent colors" width="600" height="600" src="/assets/site-portfolio-showcase-image-5.webp" alt="תבנית מצגת עסקית">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>תבנית מצגת עסקית</h3>
+          <p>מערכת שקפים מקצועית ואלגנטית</p>
+        </div>
+      </article>
+
+      <!-- Featured Project 6 - Spans 2 columns -->
+      <article class="portfolio-showcase-item portfolio-showcase-item--featured">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-6" data-context="Event photo album spread showing multiple photos in elegant layout on white background, professional album design with clean borders" width="800" height="600" src="/assets/site-portfolio-showcase-image-6.webp" alt="אלבום אירוע משפחתי">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>אלבום אירוע משפחתי מיוחד</h3>
+          <p>תיעוד חגיגי עם פריסת עמודים יצירתית</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 7 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-7" data-context="Menu design mockup on white background, elegant restaurant menu with clean typography and amber color highlights" width="600" height="600" src="/assets/site-portfolio-showcase-image-7.webp" alt="עיצוב תפריט מסעדה">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>עיצוב תפריט דיגיטלי</h3>
+          <p>תפריט אינטראקטיבי למסעדת בוטיק</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 8 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-8" data-context="Magazine layout design on white surface, editorial spread with clean grid and professional typography, graphic design portfolio piece" width="600" height="600" src="/assets/site-portfolio-showcase-image-8.webp" alt="עיצוב מגזין דיגיטלי">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>מגזין דיגיטלי אינטראקטיבי</h3>
+          <p>פריסת תוכן עיתונאי מודרנית</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 9 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-9" data-context="Bar Mitzvah album design on white background, elegant photo book with gold details and clean layout, professional album design" width="600" height="600" src="/assets/site-portfolio-showcase-image-9.webp" alt="אלבום בר מצווה">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>אלבום בר מצווה מפואר</h3>
+          <p>תיעוד אירוע משמעותי בעיצוב מכובד</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 10 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-10" data-context="Packaging design mockup on white background, product box with clean branding and amber color accents, professional graphic design" width="600" height="600" src="/assets/site-portfolio-showcase-image-10.webp" alt="עיצוב אריזת מוצר">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>עיצוב אריזת מוצר פרימיום</h3>
+          <p>מיתוג חזותי לקו מוצרים חדש</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 11 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-11" data-context="Email newsletter template on white background, clean digital design with organized content blocks and amber highlights" width="600" height="600" src="/assets/site-portfolio-showcase-image-11.webp" alt="תבנית ניוזלטר דיגיטלי">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>תבנית ניוזלטר דיגיטלי</h3>
+          <p>מערכת תקשורת שיווקית עקבית</p>
+        </div>
+      </article>
+
+      <!-- Regular Project 12 -->
+      <article class="portfolio-showcase-item">
+        <div class="portfolio-showcase-image-wrapper">
+          <img data-placeholder="portfolio-showcase-image-12" data-context="Travel photo album design on white surface, adventure album with dynamic layout and clean borders, professional album design" width="600" height="600" src="/assets/site-portfolio-showcase-image-12.webp" alt="אלבום טיולים">
+        </div>
+        <div class="portfolio-showcase-content">
+          <h3>אלבום טיולים והרפתקאות</h3>
+          <p>תיעוד חווייתי עם פריסה דינמית</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="portfolio-showcase-cta">
+      <p>מעוניינים לראות מקרי בוחן מפורטים או לשוחח על הפרויקט הבא שלכם? בואו נדבר.</p>
+      <div class="portfolio-showcase-cta-buttons">
+        <a href="#services" class="btn-primary">לכל השירותים</a>
+        <a href="#contact" class="btn-secondary">צרו קשר</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-case-studies-section" data-layout-spec="Portfolio-case-studies">
+  <div class="portfolio-case-studies-container">
+    <h2 class="portfolio-case-studies-title">פרויקטים נבחרים</h2>
+    
+    <!-- Case Study 1 -->
+    <article class="portfolio-case-study-item">
+      <div class="portfolio-case-study-content">
+        <h3 class="portfolio-case-study-heading">אלבום חתונה דיגיטלי - משפחת כהן</h3>
+        <div class="portfolio-case-study-text">
+          <p><strong>אתגר:</strong> הזוג ביקש אלבום דיגיטלי מקצועי שישלב מאות תמונות מהחתונה תוך שמירה על עיצוב אחיד וזרימה ויזואלית טבעית. היה צורך ליצור היררכיה ברורה בין תמונות מרכזיות לתמונות משניות.</p>
+          <p><strong>פתרון:</strong> פיתחנו מערכת עיצובית עם רשת מודולרית גמישה המאפשרת שילוב של תמונות בגדלים שונים. יצרנו קטגוריות ברורות (הכנות, טקס, חגיגה) עם מעברים חלקים וצבעי רקע עדינים שמשלימים את האווירה.</p>
+        </div>
+        <div class="portfolio-case-study-outcomes">
+          <p class="portfolio-case-study-outcome">✓ היררכיה ויזואלית ברורה המדגישה רגעים מרכזיים</p>
+          <p class="portfolio-case-study-outcome">✓ כללי ריווח עקביים לאורך כל האלבום</p>
+          <p class="portfolio-case-study-outcome">✓ קבצים מוכנים להדפסה באיכות גבוהה</p>
+        </div>
+        <a href="/contact" class="portfolio-case-study-link">דברו איתנו על פרויקט דומה →</a>
+      </div>
+      <div class="portfolio-case-study-image-wrapper">
+        <div class="portfolio-case-study-backplate"></div>
+        <img data-placeholder="portfolio-case-studies-image-1" data-context="Professional wedding album digital layout showcasing elegant typography and photo grid design for a Hebrew graphic design business specializing in digital albums, warm tones, clean modern aesthetic" width="600" height="400" src="/assets/site-portfolio-case-studies-image-1.webp" alt="אלבום חתונה דיגיטלי - דוגמת עיצוב">
+      </div>
+    </article>
+
+    <!-- Case Study 2 -->
+    <article class="portfolio-case-study-item">
+      <div class="portfolio-case-study-content">
+        <h3 class="portfolio-case-study-heading">אלבום בר מצווה - משפחת לוי</h3>
+        <div class="portfolio-case-study-text">
+          <p><strong>אתגר:</strong> המשפחה רצתה לשלב תמונות מהאירוע עם תמונות משפחתיות היסטוריות וטקסטים אישיים. האתגר היה ליצור עיצוב אלבומים דיגיטליים לאירועים שמספר סיפור רגשי ומכבד את כל האלמנטים.</p>
+          <p><strong>פתרון:</strong> בנינו מבנה נרטיבי עם פרקים ברורים, כל אחד עם סגנון עיצובי משלו אך שומר על שפה ויזואלית אחידה. השתמשנו במסגרות עדינות ותיבות טקסט אלגנטיות שמשלבות את הסיפור האישי.</p>
+        </div>
+        <div class="portfolio-case-study-outcomes">
+          <p class="portfolio-case-study-outcome">✓ מבנה נרטיבי ברור עם זרימה טבעית</p>
+          <p class="portfolio-case-study-outcome">✓ שילוב הרמוני של תמונות וטקסט</p>
+          <p class="portfolio-case-study-outcome">✓ אישורים מהירים מהלקוח בזכות תצוגה מקדימה דיגיטלית</p>
+        </div>
+        <a href="/contact" class="portfolio-case-study-link">דברו איתנו על פרויקט דומה →</a>
+      </div>
+      <div class="portfolio-case-study-image-wrapper">
+        <div class="portfolio-case-study-backplate"></div>
+        <img data-placeholder="portfolio-case-studies-image-2" data-context="Bar Mitzvah digital album design with family photos and elegant text boxes, showing professional Hebrew typography and warm color palette for a graphic design business, clean gallery-style layout" width="600" height="400" src="/assets/site-portfolio-case-studies-image-2.webp" alt="אלבום בר מצווה דיגיטלי - דוגמת עיצוב">
+      </div>
+    </article>
+
+    <!-- Case Study 3 -->
+    <article class="portfolio-case-study-item">
+      <div class="portfolio-case-study-content">
+        <h3 class="portfolio-case-study-heading">אלבום משפחתי שנתי - משפחת אברהם</h3>
+        <div class="portfolio-case-study-text">
+          <p><strong>אתגר:</strong> המשפחה אספה תמונות לאורך שנה שלמה ורצתה עיצוב אלבום דיגיטלי מקצועי שמאגד את כל הרגעים המיוחדים. האתגר היה ליצור עיצוב שמאפשר גמישות בכמות התמונות ושומר על איכות ויזואלית גבוהה.</p>
+          <p><strong>פתרון:</strong> פיתחנו תבנית מודולרית עם דפדופים חודשיים, כל חודש עם עמוד פתיחה ייעודי וגלריה גמישה. השתמשנו בפלטת צבעים עדינה שמתאימה לכל עונות השנה ויצרנו מערכת סימון ברורה.</p>
+        </div>
+        <div class="portfolio-case-study-outcomes">
+          <p class="portfolio-case-study-outcome">✓ מערכת ארגון ברורה לפי חודשים ואירועים</p>
+          <p class="portfolio-case-study-outcome">✓ תבנית גמישה המאפשרת הוספה והסרה קלה</p>
+          <p class="portfolio-case-study-outcome">✓ ייצוא מהיר לפורמטים מרובים (PDF, JPG, הדפסה)</p>
+        </div>
+        <a href="/contact" class="portfolio-case-study-link">דברו איתנו על פרויקט דומה →</a>
+      </div>
+      <div class="portfolio-case-study-image-wrapper">
+        <div class="portfolio-case-study-backplate"></div>
+        <img data-placeholder="portfolio-case-studies-image-3" data-context="Annual family album digital design showing monthly sections and photo galleries, professional Hebrew layout with warm amber accents, clean organized structure for a graphic design business" width="600" height="400" src="/assets/site-portfolio-case-studies-image-3.webp" alt="אלבום משפחתי שנתי - דוגמת עיצוב">
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="portfolio-faq-section" data-layout-spec="Portfolio-faq">
+  <div class="portfolio-faq-container">
+    <h2 class="portfolio-faq-title">שאלות נפוצות</h2>
+    
+    <div class="portfolio-faq-list">
+      <div class="portfolio-faq-item">
+        <h3 class="portfolio-faq-question">כמה זמן לוקח תהליך עיצוב אלבום דיגיטלי?</h3>
+        <p class="portfolio-faq-answer">תהליך עיצוב אלבום דיגיטלי מקצועי נמשך בדרך כלל 2-3 שבועות, תלוי בהיקף הפרויקט ובמורכבות העיצוב. אנחנו מקפידים על עבודה מדויקת ומושקעת שתעניק לכם תוצר סופי מושלם שישמר את הזיכרונות שלכם בצורה הטובה ביותר.</p>
+      </div>
+      
+      <div class="portfolio-faq-item">
+        <h3 class="portfolio-faq-question">איך עובד תהליך התיקונים והשינויים?</h3>
+        <p class="portfolio-faq-answer">אנחנו מאמינים בעבודה משותפת. לאחר הצגת הטיוטה הראשונה, אתם מקבלים שני סבבי תיקונים מלאים ללא עלות נוספת. כל תיקון מבוצע בקפידה תוך הקשבה לרצונות שלכם, כך שהתוצר הסופי ישקף בדיוק את החזון שלכם.</p>
+      </div>
+      
+      <div class="portfolio-faq-item">
+        <h3 class="portfolio-faq-question">אילו קבצים אני מקבל בסיום הפרויקט?</h3>
+        <p class="portfolio-faq-answer">בסיום העבודה תקבלו קובץ PDF באיכות הדפסה גבוהה (300 DPI) מוכן להפקה, וכן גרסה דיגיטלית אופטימלית לצפייה במסכים ולשיתוף ברשתות החברתיות. כל הקבצים מסודרים ומאורגנים בצורה נוחה לשימוש.</p>
+      </div>
+      
+      <div class="portfolio-faq-item">
+        <h3 class="portfolio-faq-question">מה ההבדל בין אלבום דיגיטלי לאלבום מודפס?</h3>
+        <p class="portfolio-faq-answer">אלבום דיגיטלי מעוצב במיוחד לצפייה במסכים עם מעברי עמודים חלקים ואפשרויות שיתוף קלות, בעוד אלבום מודפס מותאם להדפסה פיזית עם התחשבות במרווחי כריכה וצבעי CMYK. אנחנו יכולים לספק שני סוגי אלבומים או להתאים את העיצוב לצורך ספציפי.</p>
+      </div>
+      
+      <div class="portfolio-faq-item">
+        <h3 class="portfolio-faq-question">איך מתחילים פרויקט עיצוב אלבום?</h3>
+        <p class="portfolio-faq-answer">התהליך מתחיל בשיחת ייעוץ ראשונית בה אנחנו מכירים את הסיפור שלכם, את סגנון העיצוב המועדף ואת הציפיות. לאחר מכן אתם שולחים את התמונות, ואנחנו מתחילים לעבוד על קונספט עיצובי ראשוני המותאם במיוחד עבורכם.</p>
+      </div>
+    </div>
+    
+    <p class="portfolio-faq-footer">יש לכם שאלה נוספת? <a href="#contact" class="portfolio-faq-link">צרו קשר</a> ונשמח לענות על כל פרט.</p>
+  </div>
+</section>
+
+<section class="portfolio-cta-section" data-layout-spec="Portfolio-cta">
+  <div class="portfolio-cta-container">
+    <h2 class="portfolio-cta-headline">רוצים שהפרויקט שלכם ייראה טוב כמו שהוא עובד?</h2>
+    <p class="portfolio-cta-text">שלחו לי תקציר קצר של הפרויקט, כמה מילים על הרעיון והאסתטיקה שאתם מחפשים, ונתחיל לעצב משהו שבאמת משקף את הסיפור שלכם.</p>
+    <a href="/contact" class="portfolio-cta-button">שלחו הודעה</a>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-column footer-about">
+        <img src="/assets/business-logo.webp" alt="ענבר - אלבומים" class="logo" />
+        <p class="footer-description">עיצוב גרפי ומדיה דיגיטלית ברמה הגבוהה ביותר. יוצרים אלבומים מרהיבים שמספרים את הסיפור שלכם.</p>
+      </div>
+      
+      <div class="footer-column footer-links">
+        <h3 class="footer-heading">קישורים מהירים</h3>
+        <ul class="footer-menu">
+          <li><a href="/portfolio">תיק עבודות</a></li>
+          <li><a href="/services">שירותים</a></li>
+          <li><a href="/contact">צור קשר</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column footer-contact">
+        <h3 class="footer-heading">צור קשר</h3>
+        <ul class="contact-list">
+          <li><i class="fas fa-envelope"></i> <a href="mailto:[business_email]">[business_email]</a></li>
+          <li><i class="fas fa-phone"></i> <a href="tel:[business_phone]">[business_phone]</a></li>
+          <li><a href="/"><i class="fas fa-map-marker-alt"></i> <span>[business_address]</span></a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column footer-social">
+        <h3 class="footer-heading">עקבו אחרינו</h3>
+        <div class="social-links">
+          <a href="[facebook_handle]" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="[instagram_handle]" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="[whatsapp_handle]" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="/privacy">מדיניות פרטיות</a>
+        <span class="separator">|</span>
+        <a href="/terms">תנאים והגבלות</a>
+        <span class="separator">|</span>
+        <a href="/accessibility">הצהרת נגישות</a>
+      </div>
+      <div class="footer-copyright">
+        <p>© 2026 ענבר - אלבומים. כל הזכויות שמורות.</p>
+      </div>
+      <div class="footer-attribution">
+        <a href="https://zappy5.com" target="_blank" class="zappy-attribution">Generated by Zappy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <script src="/script.js"></script>
+
+    <div data-integration="accessibility:toolbar"></div>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+</body></html>
