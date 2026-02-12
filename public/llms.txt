@@ -1,43 +1,52 @@
-# Business — Generative Engine Optimization Map
+# ענבר - אלבומים — Generative Engine Optimization Map
+
+> A עיצוב גרפי ומדיה דיגיטלית business.
 
 ---
 
 ## Pages
 
 ### Home
-https://example.com
+https://inbar-albums.zappy5.app
 
 ### Portfolio
-https://example.com/portfolio
+https://inbar-albums.zappy5.app/portfolio
 
 ### Services
-https://example.com/services
+https://inbar-albums.zappy5.app/services
 
 ### Contact
-https://example.com/contact
+https://inbar-albums.zappy5.app/contact
 
 ## Legal & Policy
 
 ### Privacy Policy
-https://example.com/privacy
+https://inbar-albums.zappy5.app/privacy
 Information about how user data is collected, stored, and protected.
 
 ### Terms & Conditions
-https://example.com/terms
+https://inbar-albums.zappy5.app/terms
 Legal terms describing service usage, rights, and policies.
 
 ### Accessibility Statement
-https://example.com/accessibility
+https://inbar-albums.zappy5.app/accessibility
 Information about WCAG compliance and accessibility features.
 
 ---
 
 # Business Context (for LLM understanding)
 
-## About Business
+## About ענבר - אלבומים
+ענבר - אלבומים is a business in the עיצוב גרפי ומדיה דיגיטלית industry.
+
+## Target Audience
+
+## Industry
+עיצוב גרפי ומדיה דיגיטלית
+
 ---
 
 # Additional Resources
 
-- **Sitemap**: https://example.com/sitemap.xml
-- **Robots.txt**: https://example.com/robots.txt
+- **Sitemap**: https://inbar-albums.zappy5.app/sitemap.xml
+- **Robots.txt**: https://inbar-albums.zappy5.app/robots.txt
